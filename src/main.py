@@ -10,7 +10,7 @@ if __name__ == "__main__" and "src" in __file__:
     # When running this file directly from src/, add parent directory to path
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.services.todo_service import TodoService
+from src.services.task_manager import TaskManager
 from src.cli.commands import CommandHandler
 
 
@@ -37,12 +37,12 @@ def main():
     """
     Main entry point for the todo application.
     """
-    print("Welcome to the In-Memory Python Todo Application!")
+    print("Welcome to the Enhanced In-Memory Python Todo Application!")
     print("Type 'help' for available commands or 'quit' to exit.")
 
     # Initialize services
-    todo_service = TodoService()
-    command_handler = CommandHandler(todo_service)
+    task_manager = TaskManager()
+    command_handler = CommandHandler(task_manager)
 
     while True:
         try:
@@ -76,6 +76,15 @@ def main():
                 print(result)
             elif command == 'help':
                 result = command_handler.help_command()
+                print(result)
+            elif command == 'search':
+                result = command_handler.search_command(args)
+                print(result)
+            elif command == 'filter':
+                result = command_handler.filter_command(args)
+                print(result)
+            elif command == 'sort':
+                result = command_handler.sort_command(args)
                 print(result)
             else:
                 print(f"Unknown command: {command}. Type 'help' for available commands.")
