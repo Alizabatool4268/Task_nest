@@ -99,42 +99,6 @@ class CommandHandler:
         else:
             return f"Error: Task with ID {task_id} not found."
 
-    # def update_command(self, args: list) -> str:
-    #     """
-    #     Handle the 'update' command to modify an existing task.
-
-    #     Args:
-    #         args: List of arguments [id, title, description]
-
-    #     Returns:
-    #         String confirmation message
-    #     """
-    #     if len(args) < 1:
-    #         return "Error: Task ID is required. Usage: update <id> [title] [description]"
-
-    #     try:
-    #         task_id = int(args[0])
-    #     except ValueError:
-    #         return f"Error: Invalid task ID '{args[0]}'. Please provide a valid number."
-
-    #     # Extract title and description from args (skip the ID at index 0)
-    #     title = args[1] if len(args) > 1 and args[1] != '_' else None
-    #     description = args[2] if len(args) > 2 and args[2] != '_' else None
-
-    #     # If both are '_', it means we don't want to update those fields
-    #     if title == '_' and description == '_':
-    #         title = None
-    #         description = None
-    #     elif title == '_':
-    #         title = None
-    #     elif description == '_':
-    #         description = None
-
-    #     task = self.todo_service.update_task(task_id, title, description)
-    #     if task:
-    #         return f"Task updated successfully: ID {task.id} | Title: {task.title}"
-    #     else:
-    #         return f"Error: Task with ID {task_id} not found."
 
     def delete_command(self, args: list) -> str:
         """
